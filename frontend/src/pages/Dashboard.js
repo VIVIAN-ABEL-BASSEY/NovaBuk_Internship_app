@@ -1,51 +1,74 @@
-import { useEffect,useState, } from "react"
-import { useNavigate } from "react-router-dom"
-import api from "../api"
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../api";
+import BookingForm from "../components/BookingForm";
+import BookingList from "../components/BookingList";
+import "./Dashboard.css";
 
-const Dashboard = () => {
-    const [bookings, setBooking] = useState([])
-    const navigate = useNavigate()
-    useEffect(()=>{
-        const fetchBookings = async()=>{
-            try{
-                const token = localStorage.getItem("token")
-                const res = await api.get("/bookings",{
-                    headers:{Authorization:`Bearer ${token}`}
-                })
-                setBooking([res.data? [res.data] : []])
-            }catch(err){
-                console.error(err)
-            }
-        }
+function Dashboard() {
+  const [bookings, setBookings] = useState([]);
+  const [showForm, setShowForm] = useState(false);
+  const navigate = useNavigate()
 
-        fetchBookings()
-    },[])
-
-    const handleLogout = ()=>{
-        localStorage.removeItem("token")
-        // window.location = "/signIn"
-        navigate("/signIn")
+  const fetchBookings = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const res = await api.get("/bookings", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setBookings(res.data || []);
+    } catch (err) {
+      console.error("Error fetching bookings:", err);
     }
+  };
+
+  useEffect(() => {
+    fetchBookings();
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    // window.location = "/signIn";
+    navigate("/signIn")
+  };
 
   return (
-    <div>
-      <h2>Welcome to your dashboard</h2>
-      <button onClick={handleLogout}>Logout</button>
+    <div className={`dashboard-container ${showForm ? "form-mode" : "dashboard-mode"}`}>
+      {/* Navbar */}
+      <nav className="navbar">
+        <h2 className="logo">Dashboard</h2>
+        <div className="nav-actions">
+          {showForm ? (
+            <button className="close-btn" onClick={() => setShowForm(false)}>
+              View booked Consultation
+            </button>
+          ) : (
+            <button className="book-btn" onClick={() => setShowForm(true)}>
+              Book Consultation
+            </button>
+          )}
+          <button className="logout-btn" onClick={handleLogout}>
+            Logout
+          </button>
+        </div>
+      </nav>
 
-      <h3>Your Bookings</h3>
-      {bookings.length > 0 ? (
-        <ul>
-          {bookings.map((b, idx) => (
-            <li key={idx}>
-              <strong>Date:</strong> {b.date} | <strong>Time:</strong> {b.time} |{" "}
-              <strong>Notes:</strong> {b.notes}
-            </li>
-          ))}
-        </ul>
-      ) 
-      :(<p>You have no bookings yet.</p>)}
+      {/* Main Section */}
+      <div className="booking-section">
+        {showForm ? (
+          <>
+            <h3>Book a Consultation</h3>
+            <BookingForm onBookingCreated={fetchBookings} />
+          </>
+        ) : (
+          <>
+            <h3>Your established Consultations</h3>
+            {bookings.length === 0 ? <div className="no-booking-card"><p>You have no Consultation booked yet</p> </div> : <BookingList bookings={bookings} />}
+          </>
+        )}
+      </div>
     </div>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;

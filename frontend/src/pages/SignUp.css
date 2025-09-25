@@ -1,0 +1,78 @@
+.auth-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #F3F2EC;
+  /* background: url('../../public//login8.jpeg') no-repeat center center/cover; */
+  position: relative;
+}
+
+.auth-card {
+  background: rgba(255, 255, 255, 0.1); /* semi-transparent glass effect */
+  backdrop-filter: blur(10px); /* glassmorphism blur */
+  padding: 2.5rem 3rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  width: 30%;
+  max-width: 420px;
+  background: #fff;
+}
+
+.auth-card h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 0.9rem;
+  margin: 0.6rem 0;
+  border: 2px solid #EEEEEE;
+  border-radius: 8px;
+  outline:black;
+  transition: 0.3s ease;
+  font-size: 1rem;
+}
+.auth-card input:hover{
+    border:2px solid black
+}
+.auth-card input:active{
+    border: 2px solid red;
+}
+.auth-card button {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #4facfe;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-card button:hover {
+  background: #00f2fe;
+}
+
+.auth-card p {
+  text-align: center;
+  margin-top: 1rem;
+  
+}
+
+.auth-card p a {
+  color: #4facfe;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-card p a:hover {
+  text-decoration: underline;
+}

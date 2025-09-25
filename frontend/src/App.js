@@ -5,7 +5,6 @@ import Signup from './pages/Signup';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 
-
 function App() {
   function PrivateRoute({children}){
   const token = localStorage.getItem("token")

@@ -1,6 +1,7 @@
 import { useState } from "react"
 import api from "../api"
-import { Navigate } from "react-router-dom"
+import "./SignUp.css"
+import { Navigate, Link } from "react-router-dom"
 
 const Signup = ()=>{
     const [form, setForm] = useState({name:"",email:"",password:""})
@@ -20,31 +21,34 @@ const Signup = ()=>{
         }
     }
     return (
-    <div>
-      <h2>Signup</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          name="name"
-          placeholder="Name"
-          onChange={handleChange}
-          required
-        />
-        <input
-          name="email"
-          type="email"
-          placeholder="Email"
-          onChange={handleChange}
-          required
-        />
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          onChange={handleChange}
-          required
-        />
-        <button type="submit">Signup</button>
-      </form>
+    <div  className="auth-container">  
+      <div className="auth-card">
+        <h2>Signup</h2>
+        <form onSubmit={handleSubmit}>
+          <input
+            name="name"
+            placeholder="Name"
+            onChange={handleChange}
+            required
+          />
+          <input
+            name="email"
+            type="email"
+            placeholder="Email"
+            onChange={handleChange}
+            required
+          />
+          <input
+            name="password"
+            type="password"
+            placeholder="Password"
+            onChange={handleChange}
+            required
+          />
+          <button type="submit">Signup</button>
+        </form>
+        <p style={{color:"black"}}>Already have an account? <Link to="/signIn"> SignIn</Link></p>
+      </div>
     </div>
   );
 }

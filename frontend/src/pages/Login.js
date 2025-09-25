@@ -1,6 +1,5 @@
-import axios from "axios";
 import api from "../api"
-import { useNavigate } from "react-router-dom";
+import { useNavigate,Link } from "react-router-dom";
 import { useState } from "react";
 
 function Login(){
@@ -21,13 +20,16 @@ function Login(){
         }
     }
     return(
-        <div>
-            <h2>Login</h2>
-            <form onSubmit={handleSubmit}>
+        <div className="auth-container">
+            <div className="auth-card">
+                <h2>Login</h2>
+                <form onSubmit={handleSubmit}>
                 <input name="email" type="email" value={form.email} placeholder="enter your email here" onChange={handleChange} required />
                 <input name="password" type="password" value={form.password} placeholder="Set your password" onChange={handleChange}/>
                 <button type="submit">Login</button>
-            </form>
+                </form>
+                <p style={{color:"black"}}>Dont have an account? <Link to="/">SignUp</Link></p>        
+            </div>
         </div>
     )
 }
